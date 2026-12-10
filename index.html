@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Masoul — comprendre qui est responsable de quoi en Tunisie. Prototype citoyen.">
+<title>Masoul — Qui est responsable de quoi ?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d92736;--red2:#b91f2d;--ink:#17212b;--muted:#66717d;--cream:#f7f7f4;--line:#e8e9e6;--white:#fff;--green:#16845b;--shadow:0 18px 50px rgba(24,34,44,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{display:flex;align-items:center;gap:10px;font:800 25px Manrope,sans-serif;letter-spacing:-1.2px}.brand-mark{width:36px;height:36px;border-radius:11px;background:var(--red);display:grid;place-items:center;color:white;font-size:19px}.brand span:last-child{color:var(--red)}nav{display:flex;gap:27px;color:#53606b;font-size:13px;font-weight:700}nav a:hover{color:var(--red)}.nav-cta{background:var(--ink);color:#fff;border:0;padding:12px 17px;border-radius:10px;font-weight:700;cursor:pointer}
+.hero{padding:74px 0 62px;background:radial-gradient(circle at 85% 15%,rgba(217,39,54,.08),transparent 28%),linear-gradient(180deg,#fff 0%,#f7f7f4 100%);overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--red);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.eyebrow:before{content:"";width:23px;height:2px;background:var(--red)}h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-1.3px}h1{font-size:clamp(42px,5.4vw,66px);line-height:1.06;margin:18px 0}.hero h1 em{font-style:normal;color:var(--red)}.lead{font-size:17px;line-height:1.8;color:var(--muted);max-width:570px}.searchbox{margin-top:30px;background:white;border:1px solid var(--line);border-radius:15px;padding:8px;display:flex;gap:8px;box-shadow:var(--shadow);max-width:560px}.searchbox input{flex:1;border:0;outline:0;padding:12px 13px;min-width:0}.searchbox button{border:0;background:var(--red);color:white;padding:0 22px;border-radius:10px;font-weight:700;cursor:pointer}.quick{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.chip{border:1px solid var(--line);background:#fff;color:#5f6973;border-radius:30px;padding:8px 12px;font-size:12px;cursor:pointer}.chip:hover{border-color:var(--red);color:var(--red)}
+.hero-visual{position:relative;min-height:440px}.hero-photo{position:absolute;inset:5px 15px 35px 30px;border-radius:28px;overflow:hidden;background:#ddd;box-shadow:var(--shadow)}.hero-photo img{width:100%;height:100%;object-fit:cover}.hero-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(9,20,30,.7))}.photo-caption{position:absolute;z-index:1;left:28px;bottom:27px;color:white}.photo-caption strong{display:block;font:700 24px Manrope}.photo-caption small{opacity:.85}.floating-card{position:absolute;z-index:2;right:-2px;top:35px;background:white;border-radius:16px;padding:17px 19px;box-shadow:var(--shadow);width:190px}.floating-card b{font:800 27px Manrope;color:var(--red);display:block}.floating-card span{font-size:12px;color:var(--muted)}.mini-card{position:absolute;z-index:2;left:0;bottom:0;background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px 17px;box-shadow:var(--shadow);width:210px}.mini-card strong{font-size:13px}.mini-card p{font-size:11px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.section{padding:78px 0}.section.white{background:white}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}.section-head h2{font-size:clamp(30px,3.5vw,43px);margin:10px 0 0}.section-head p{max-width:440px;color:var(--muted);line-height:1.7;margin:0;font-size:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{background:white;border:1px solid var(--line);border-radius:17px;padding:24px;min-height:205px;transition:.2s}.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.num{font:800 12px Manrope;color:var(--red);background:#fff0f1;border-radius:8px;padding:8px 10px;display:inline-block}.feature h3{font-size:20px;margin:22px 0 9px}.feature p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+.originality{margin-top:20px;background:var(--ink);color:white;border-radius:20px;padding:27px 30px;display:flex;align-items:center;gap:25px}.originality .spark{font-size:28px;color:#ff6974}.originality strong{font:700 18px Manrope}.originality p{margin:6px 0 0;color:#c5cbd0;font-size:13px;line-height:1.6}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{border:1px solid var(--line);background:#fff;border-radius:16px;padding:21px}.step-icon{width:42px;height:42px;border-radius:12px;background:#fff0f1;color:var(--red);display:grid;place-items:center;font-size:19px}.step h3{font-size:17px;margin:16px 0 8px}.step p{font-size:12px;color:var(--muted);line-height:1.65;margin:0}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:white}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:17px 19px;border-bottom:1px solid var(--line);font-size:13px}th{background:#fafafa;color:#65717c;font-size:11px;text-transform:uppercase;letter-spacing:1px}td:first-child{font-weight:700}tr:last-child td{border-bottom:0}
+.flow{display:flex;flex-direction:column;align-items:center;gap:9px;max-width:650px;margin:0 auto}.flowbox{width:100%;border:1px solid var(--line);background:white;border-radius:13px;padding:17px 20px;text-align:center;box-shadow:0 6px 18px rgba(20,30,40,.03)}.flowbox b{display:block;font:700 15px Manrope}.flowbox span{display:block;color:var(--muted);font-size:12px;margin-top:4px}.arrow{color:var(--red);font-size:20px;font-weight:800}.flowbox.result{background:#17212b;color:white}.flowbox.result span{color:#c8d0d6}
+.scenario{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:stretch}.scenario-photo{border-radius:18px;overflow:hidden;min-height:360px;position:relative}.scenario-photo img{width:100%;height:100%;object-fit:cover}.scenario-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.7))}.scenario-photo div{position:absolute;bottom:22px;left:22px;z-index:1;color:white}.scenario-photo b{font:700 23px Manrope}.scenario-list{display:flex;flex-direction:column;gap:12px}.scenario-item{display:flex;gap:15px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px}.scenario-item .n{width:27px;height:27px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fff0f1;color:var(--red);font-weight:800;font-size:12px}.scenario-item p{margin:0;font-size:13px;line-height:1.65;color:#53606b}.scenario-item strong{color:var(--ink)}
+.governorates{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.gov{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}.gov img{width:100%;height:145px;object-fit:cover;display:block}.gov div{padding:14px}.gov b{font:700 15px Manrope}.gov span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.ethics{display:grid;grid-template-columns:1fr 1fr;gap:20px}.ethics-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:24px}.ethics-card h3{font-size:19px;margin:0 0 15px}.ethics-card ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}.ethics-card li{display:flex;gap:10px;font-size:13px;color:#53606b;line-height:1.5}.check{color:var(--green);font-weight:900}.warning{color:var(--red);font-weight:900}
+footer{background:#17212b;color:#fff;padding:34px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot p{font-size:12px;color:#aeb8c0;margin:6px 0 0}.foot small{color:#aeb8c0}
+.notice{font-size:11px;color:#77818a;margin-top:18px;line-height:1.6}.tag{display:inline-block;background:#fff0f1;color:var(--red);font-size:10px;font-weight:800;padding:6px 9px;border-radius:30px;letter-spacing:.6px;text-transform:uppercase}
+#searchMessage{font-size:12px;color:var(--red);padding:0 8px;min-height:18px}
+@media(max-width:850px){nav{display:none}.hero-grid,.scenario{grid-template-columns:1fr}.hero-visual{min-height:370px}.grid3,.steps{grid-template-columns:1fr 1fr}.governorates{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-head p{margin-top:12px}.ethics{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{width:min(100% - 30px,1160px)}.nav{height:66px}.nav-cta{padding:10px 12px;font-size:11px}.hero{padding:52px 0 42px}.hero-grid{gap:22px}.hero-visual{min-height:310px}.hero-photo{inset:0 10px 25px 10px}.floating-card{right:0;top:20px;width:150px;padding:12px}.mini-card{width:180px}.grid3,.steps{grid-template-columns:1fr}.section{padding:55px 0}.governorates{grid-template-columns:1fr 1fr;gap:10px}.gov img{height:105px}.gov div{padding:11px}.originality{padding:20px}.foot{align-items:flex-start;flex-direction:column}.searchbox button{padding:0 13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#top"><span class="brand-mark">M</span>Mas<span>oul</span></a>
+  <nav><a href="#probleme">Le projet</a><a href="#fonctionnalites">Fonctionnalités</a><a href="#ia">Approche IA</a><a href="#schema">Schéma</a><a href="#ethique">Éthique</a></nav>
+  <a class="nav-cta" href="#fonctionnalites">Découvrir le prototype ↗</a>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow">Transparence publique · Tunisie</div>
+   <h1>Qui est responsable <em>de quoi</em> ?</h1>
+   <p class="lead">Masoul aide chaque citoyen à comprendre qui dirige, qui décide et quelle institution est responsable de chaque sujet en Tunisie.</p>
+   <div class="searchbox"><input id="searchInput" type="text" placeholder="Ex. : Sousse, transport, ministère…"><button onclick="searchMasoul()">Rechercher</button></div>
+   <div id="searchMessage"></div>
+   <div class="quick"><button class="chip" onclick="quickSearch('Sousse')">Sousse</button><button class="chip" onclick="quickSearch('Transport')">Transport</button><button class="chip" onclick="quickSearch('Ministère')">Ministères</button><button class="chip" onclick="quickSearch('Wali')">Walis</button></div>
+  </div>
+  <div class="hero-visual">
+   <div class="hero-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vue_de_Tunis.jpg" alt="Vue de Tunis"><div class="photo-caption"><strong>La Tunisie, plus claire.</strong><small>Les responsabilités publiques expliquées simplement.</small></div></div>
+   <div class="floating-card"><b>24</b><span>gouvernorats à découvrir</span></div>
+   <div class="mini-card"><span class="tag">Notre engagement</span><p>Des faits sourcés, datés et présentés sans opinion politique.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section white" id="probleme">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">01 · Le point de départ</div><h2>Problème, cible, solution, nom</h2></div><p>Une information publique existe, mais elle est souvent dispersée. Masoul la rend plus facile à trouver et à comprendre.</p></div>
+  <div class="grid3">
+   <article class="feature"><span class="num">01 / PROBLÈME</span><h3>Une information dispersée</h3><p>Beaucoup de Tunisiens ne savent pas qui dirige le pays, quel ministère s'occupe de quoi, ni qui est le wali ou le maire de leur région. Les informations officielles sont difficiles à retrouver et à comprendre.</p></article>
+   <article class="feature"><span class="num">02 / CIBLE</span><h3>Tout citoyen tunisien</h3><p>Masoul s'adresse à tous les citoyens, en particulier à ceux qui ne suivent pas régulièrement la politique et souhaitent simplement savoir à qui s'adresser.</p></article>
+   <article class="feature"><span class="num">03 / SOLUTION</span><h3>Une plateforme claire</h3><p>Une application qui présente la hiérarchie des responsabilités — président, chef du gouvernement, ministères, walis et maires — avec les missions de chacun et des actualités vérifiées.</p></article>
+  </div>
+  <div class="originality"><div class="spark">✳</div><div><strong>Pourquoi le nom Masoul ?</strong><p>« Masoul » signifie « responsable ». Le nom résume l'objectif du projet : identifier clairement la personne ou l'institution responsable d'un sujet.</p></div></div>
+ </div>
+</section>
+
+<section class="section" id="fonctionnalites">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">02 · Ce que propose Masoul</div><h2>Trois fonctionnalités clés</h2></div><p>Une expérience simple, pensée pour répondre rapidement aux questions concrètes des citoyens.</p></div>
+  <div class="grid3">
+   <article class="feature"><span class="num">FONCTION 01</span><h3>Recherche intelligente</h3><p>Rechercher par responsable, ministère ou ville. La fiche présente le nom, le rôle, les responsabilités, la source et la date de vérification.</p></article>
+   <article class="feature"><span class="num">FONCTION 02</span><h3>Projets et décisions</h3><p>Consulter les projets et décisions récents d'un ministère ou d'une municipalité, à partir de communiqués et de documents officiels.</p></article>
+   <article class="feature"><span class="num">FONCTION 03</span><h3>Mise à jour simple</h3><p>Recevoir une synthèse en français ou en Derja sur les changements qui concernent sa région ou le ministère choisi.</p></article>
+  </div>
+  <div class="originality"><div class="spark">✦</div><div><strong>Notre originalité</strong><p>Contrairement à un outil généraliste qui peut confondre les responsables locaux ou afficher des informations périmées, Masoul s'appuie sur des sources officielles datées, cite chaque affirmation et se limite aux faits, sans opinion.</p></div></div>
+ </div>
+</section>
+
+<section class="section white" id="ia">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">03 · Technologie</div><h2>Approche IA : multi-agents + RAG</h2></div><p>La fiabilité est essentielle : les noms et les fonctions doivent être exacts et à jour.</p></div>
+  <div class="grid3">
+   <article class="feature"><span class="num">RAG</span><h3>Recherche documentaire</h3><p>Le RAG récupère les informations depuis des sources fiables — Journal officiel, sites des ministères et municipalités — au lieu de laisser l'IA deviner.</p></article>
+   <article class="feature"><span class="num">MULTI-AGENTS</span><h3>Trois rôles distincts</h3><p>Un agent collecte les données, un autre rédige le résumé et un troisième contrôle les affirmations et leurs sources.</p></article>
+   <article class="feature"><span class="num">CHOIX TECHNIQUE</span><h3>Un contrôle indépendant</h3><p>Un agent unique peut suffire pour un prototype très simple, mais il risque de mal vérifier ses propres erreurs. Le contrôleur indépendant renforce la fiabilité.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="donnees">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">04 · Sources et outils</div><h2>Données, sources et outils</h2></div><p>Chaque type de donnée a une source et une utilité précises.</p></div>
+  <div class="table-wrap"><table><thead><tr><th>Données</th><th>Source</th><th>Utilité</th></tr></thead><tbody>
+   <tr><td>Responsables et fonctions</td><td>Journal officiel, sites officiels (RAG)</td><td>Afficher des noms exacts et leurs fonctions</td></tr>
+   <tr><td>Projets et décisions</td><td>Communiqués des ministères et municipalités</td><td>Informer sur les actions et décisions</td></tr>
+   <tr><td>Actualités</td><td>Presse fiable</td><td>Suivre les changements et leur contexte</td></tr>
+   <tr><td>Ville ou ministère choisi</td><td>Saisie de l'utilisateur</td><td>Personnaliser la réponse</td></tr>
+  </tbody></table></div>
+  <div class="grid3" style="margin-top:18px">
+   <article class="feature"><h3>Modèle IA</h3><p>Un modèle de langage pour résumer et reformuler les informations en langage simple.</p></article>
+   <article class="feature"><h3>Outils</h3><p>Recherche documentaire (RAG), recherche web ou flux d'actualités, et base de données des responsables.</p></article>
+   <article class="feature"><h3>Traçabilité</h3><p>Chaque résultat doit garder son lien source, sa date de publication et sa date de dernière vérification.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section white" id="schema">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">05 · Fonctionnement</div><h2>Schéma du système</h2></div><p>De la question du citoyen jusqu'à une réponse documentée et contrôlée.</p></div>
+  <div class="flow">
+   <div class="flowbox"><b>ENTRÉES</b><span>Ville · Ministère · Nom du responsable</span></div><div class="arrow">↓</div>
+   <div class="flowbox"><b>Agent collecteur</b><span>Cherche dans le RAG et les actualités officielles.</span></div><div class="arrow">↓</div>
+   <div class="flowbox"><b>Agent rédacteur</b><span>Résume en langage simple : français ou Derja.</span></div><div class="arrow">↓</div>
+   <div class="flowbox"><b>Agent contrôleur</b><span>Compare chaque affirmation aux sources, vérifie les dates et renvoie au rédacteur si nécessaire.</span></div><div class="arrow">↓</div>
+   <div class="flowbox result"><b>RÉSULTAT</b><span>Fiche avec sources et dates · Mention « non vérifié » si une information manque.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="scenario">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">06 · Exemple d'utilisation</div><h2>Un scénario concret</h2></div><p>Amel habite à Sousse et souhaite savoir qui s'occupe du transport dans sa région.</p></div>
+  <div class="scenario">
+   <div class="scenario-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sousse_Medina.jpg" alt="Médina de Sousse"><div><b>Amel · Sousse</b><br><small>« Qui est responsable du transport ? »</small></div></div>
+   <div class="scenario-list">
+    <div class="scenario-item"><span class="n">1</span><p>Elle ouvre Masoul et recherche <strong>« Sousse »</strong>, puis <strong>« transport »</strong>.</p></div>
+    <div class="scenario-item"><span class="n">2</span><p>Le collecteur trouve le wali, le maire et le ministère concerné. <strong>Les données de cet exemple sont fictives.</strong></p></div>
+    <div class="scenario-item"><span class="n">3</span><p>Le rédacteur résume en Derja qui est responsable et quel projet a été annoncé récemment.</p></div>
+    <div class="scenario-item"><span class="n">4</span><p>Le contrôleur écarte une phrase provenant d'une source non officielle et ajoute la date de chaque information.</p></div>
+    <div class="scenario-item"><span class="n">5</span><p>Amel consulte la fiche, ouvre le lien officiel et active une mise à jour hebdomadaire pour sa ville.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section white" id="regions">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Prototype visuel · Régions</div><h2>La Tunisie, gouvernorat par gouvernorat</h2></div><p>Quelques images illustratives de régions tunisiennes pour montrer comment l'annuaire territorial pourrait se présenter.</p></div>
+  <div class="governorates">
+   <article class="gov"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vue_de_Tunis.jpg" alt="Tunis"><div><b>Tunis</b><span>Grand Tunis · Nord-Est</span></div></article>
+   <article class="gov"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sousse_Medina.jpg" alt="Sousse"><div><b>Sousse</b><span>Sahel · Centre-Est</span></div></article>
+   <article class="gov"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Great_Mosque_of_Kairouan.jpg" alt="Kairouan"><div><b>Kairouan</b><span>Centre de la Tunisie</span></div></article>
+   <article class="gov"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sfax.jpg" alt="Sfax"><div><b>Sfax</b><span>Centre-Est</span></div></article>
+   <article class="gov"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/El_Jem_Amphitheatre.jpg" alt="El Jem"><div><b>Mahdia</b><span>Sahel · Centre-Est</span></div></article>
+   <article class="gov"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Djerba_Tunisia.jpg" alt="Djerba"><div><b>Médenine</b><span>Sud-Est</span></div></article>
+   <article class="gov"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Monastir_Ribat.jpg" alt="Monastir"><div><b>Monastir</b><span>Sahel · Centre-Est</span></div></article>
+   <article class="gov"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hammamet_Tunisia.jpg" alt="Nabeul"><div><b>Nabeul</b><span>Cap Bon · Nord-Est</span></div></article>
+  </div>
+  <p class="notice">Images à titre illustratif. Les photos proviennent de Wikimedia Commons et leurs licences/crédits doivent être vérifiés avant une publication publique. Les personnes, fonctions et projets ne sont pas renseignés dans ce prototype : aucune donnée politique actuelle n'est inventée.</p>
+ </div>
+</section>
+
+<section class="section" id="ethique">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">07 · Fiabilité et responsabilité</div><h2>Contraintes et éthique</h2></div><p>Le risque principal est de diffuser une information erronée sur une personne ou une institution réelle.</p></div>
+  <div class="ethics">
+   <article class="ethics-card"><h3>Contraintes du projet</h3><ul>
+    <li><span class="warning">●</span><span><strong>Coût :</strong> les résumés et vérifications répétés multiplient les appels IA. Mesure : mettre les fiches en cache et ne régénérer que ce qui a changé.</span></li>
+    <li><span class="warning">●</span><span><strong>Données :</strong> les ministres et responsables changent souvent. Mesure : afficher la date de chaque information et actualiser régulièrement les sources.</span></li>
+   </ul></article>
+   <article class="ethics-card"><h3>Mesures éthiques</h3><ul>
+    <li><span class="check">✓</span><span>Sources officielles uniquement, avec lien et date sur chaque réponse.</span></li>
+    <li><span class="check">✓</span><span>Des faits seulement : sans note, opinion ou classement des responsables politiques.</span></li>
+    <li><span class="check">✓</span><span>Étiquette « non vérifié » lorsqu'une information manque.</span></li>
+    <li><span class="check">✓</span><span>Contrôle par un agent indépendant.</span></li>
+    <li><span class="check">✓</span><span>Possibilité pour l'utilisateur de signaler une erreur.</span></li>
+   </ul></article>
+  </div>
+  <div class="originality" style="margin-top:20px"><div class="spark">!</div><div><strong>Le point clé : ne jamais laisser l'IA deviner.</strong><p>Un nom erroné ou une déclaration attribuée à tort peut tromper les citoyens et nuire à une personne réelle. En cas de doute, Masoul doit le dire clairement.</p></div></div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><a class="brand" href="#top"><span class="brand-mark">M</span>Mas<span style="color:#ff6571">oul</span></a><p>Comprendre les responsabilités publiques en Tunisie.</p></div><small>Prototype de présentation · Contenu du projet conservé</small></div></footer>
+<script>
+function searchMasoul(){
+ const q=document.getElementById('searchInput').value.trim();
+ const out=document.getElementById('searchMessage');
+ if(!q){out.textContent="Écris une ville, un ministère ou un sujet pour lancer la recherche.";return;}
+ out.textContent='Prototype : recherche « '+q+' » — la base de données officielle sera connectée dans la version fonctionnelle.';
+}
+function quickSearch(q){document.getElementById('searchInput').value=q;searchMasoul();}
+document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')searchMasoul();});
+</script>
+</body>
+</html>
